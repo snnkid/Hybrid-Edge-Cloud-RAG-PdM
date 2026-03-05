@@ -32,24 +32,24 @@
 
 ```mermaid
 graph TD
-    subgraph Simulation ["🏭 Layer 1: Digital Twin (No Sensors)"]
+    subgraph Simulation ["Layer 1: Digital Twin"]
         S[Physics Engine & Fault Injector] -->|MQTT Stream| E
     end
-    subgraph Edge ["📡 Layer 2: Edge Gateway"]
-        E[Feature Extraction (FFT/RMS)] --> M[Lightweight Anomaly Detector]
-        M -->|Smart Filter: Features vs Raw| K
+    subgraph Edge ["Layer 2: Edge Gateway"]
+        E[Feature Extraction Module] --> M[Lightweight Anomaly Detector]
+        M -->|Smart Filter| K
     end
-    subgraph Cloud ["☁️ Layer 4: Cloud Core"]
-        K[Kafka Bus] --> DB[(TimescaleDB)]
-        K --> S3[(MinIO: Raw Waveforms)]
-        DB --> A[AI Agent & RAG]
+    subgraph Cloud ["Layer 4: Cloud Core"]
+        K[Kafka Message Bus] --> DB[(TimescaleDB)]
+        K --> S3[(MinIO Storage)]
+        DB --> A[AI Agent Service]
     end
-    subgraph Intelligence ["🧠 Layer 5: RAG & LLM"]
-        A --> V[(Vector DB: Manuals)]
+    subgraph Intelligence ["Layer 5: RAG and LLM"]
+        A --> V[(Vector Database)]
         A --> L[LLM Diagnosis Generator]
     end
-    subgraph Visual ["📊 Layer 6: Dashboard"]
-        L --> G[Grafana / Reports]
+    subgraph Visual ["Layer 6: Dashboard"]
+        L --> G[Grafana Dashboard]
     end
     style S fill:#fff3cd,stroke:#ffecb5
     style M fill:#d1e7dd,stroke:#badbcc
